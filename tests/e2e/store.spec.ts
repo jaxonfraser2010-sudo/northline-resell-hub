@@ -233,11 +233,11 @@ test("nothing claims to be authentic, sealed, new or official", async ({ page })
 });
 
 test("link previews show the brand, a picture and a description", async ({ request }) => {
-  for (const [path, title] of [["/", "ORME"], ["/shop", "Shop all | ORME"], ["/products/xerjoff-naxos", "Xerjoff Naxos"], ["/collections/coming-soon", "Coming soon | ORME"], ["/policies/faq", "ORME"]] as const) {
+  for (const [path, title] of [["/", "Northline"], ["/shop", "Shop all | Northline"], ["/products/xerjoff-naxos", "Xerjoff Naxos"], ["/collections/coming-soon", "Coming soon | Northline"], ["/policies/faq", "Northline"]] as const) {
     const html = await (await request.get(path, { headers: { "user-agent": "facebookexternalhit/1.1 Instagram" } })).text();
     const meta = (p: string) => html.match(new RegExp(`<meta (?:property|name)="${p}" content="([^"]*)"`))?.[1];
     expect(meta("og:title"), path).toContain(title);
-    expect(meta("og:site_name"), path).toBe("ORME");
+    expect(meta("og:site_name"), path).toBe("Northline");
     expect(meta("og:description")!.length, path).toBeGreaterThan(30);
     expect(meta("twitter:card"), path).toBe("summary_large_image");
     const image = meta("og:image")!;
@@ -298,4 +298,25 @@ test("no secret reaches the browser", async ({ page }) => {
   const all = bodies.join("\n");
   expect(all.length).toBeGreaterThan(100_000);
   for (const secret of ["sk_test_123", E2E.webhookSecret, E2E.setupToken, E2E.cronSecret, "postgres://"]) expect(all).not.toContain(secret);
+});
+
+test("the header stays on one line, clear of the logo, at every width", async ({ page }) => {
+  await page.goto("/shop");
+  await page.locator("main article").first().getByRole("button").click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Bag, 1 item" })).toBeVisible();
+  for (const width of [320, 360, 390, 768, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const { gap, tallest } = await page.evaluate(() => {
+      const header = document.querySelector("header")!;
+      const logo = header.querySelector('a[aria-label$=" home"] span')!.getBoundingClientRect();
+      const others = [...header.querySelectorAll('button, nav a')].map((e) => e.getBoundingClientRect()).filter((r) => r.width > 0);
+      return {
+        gap: Math.min(...others.map((r) => Math.max(logo.left - r.right, r.left - logo.right))),
+        tallest: Math.max(...others.map((r) => r.height)),
+      };
+    });
+    expect(gap, `space beside the logo at ${width}px`).toBeGreaterThanOrEqual(16);
+    expect(tallest, `height of menu items at ${width}px`).toBeLessThan(44);
+  }
 });

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { AdminNav } from "@/components/admin/nav";
 import { db, schema } from "@/db";
 import { can, requireStaff, type Permission } from "@/lib/auth";
+import { logoText } from "@/lib/names";
 import { getSettings } from "@/lib/settings";
 import { logout } from "../actions/session";
 
@@ -29,7 +30,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
       <aside className="bg-ink text-white lg:sticky lg:top-0 lg:flex lg:h-svh lg:flex-col">
         <div className="flex items-center justify-between px-5 pt-5 pb-2 lg:block lg:px-6 lg:pt-8 lg:pb-6">
           <Link href="/admin" className="font-display text-lg tracking-[0.3em]">
-            {settings.brand.name}
+            {logoText(settings.brand.name)}
           </Link>
           <Link href="/" className="text-xs text-silver hover:text-white lg:mt-2 lg:block">
             View store

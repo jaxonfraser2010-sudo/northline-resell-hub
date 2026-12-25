@@ -68,10 +68,10 @@ export function Header({ brand, logo, links, instagramUrl }: { brand: string; lo
       >
         <div className="frame grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-4 lg:h-20">
           <div className="flex items-center">
-            <button type="button" className="link-quiet -ml-2 p-2 text-sm lg:hidden" onClick={() => menu.current?.showModal()}>
+            <button type="button" className="link-quiet -ml-2 p-2 text-sm xl:hidden" onClick={() => menu.current?.showModal()}>
               Menu
             </button>
-            <nav aria-label="Main" className="hidden gap-7 text-sm lg:flex">
+            <nav aria-label="Main" className="hidden gap-5 text-sm whitespace-nowrap xl:flex min-[1440px]:gap-7">
               {links.map((l) => (
                 <Link key={l.href} href={l.href} className="link-quiet" aria-current={current(l.href)}>
                   {l.label}

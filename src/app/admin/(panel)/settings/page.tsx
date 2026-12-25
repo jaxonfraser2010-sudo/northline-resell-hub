@@ -20,7 +20,7 @@ export default async function SettingsPage() {
       <div className="max-w-3xl space-y-6">
         <Card id="brand" title="Brand" note="Changing the name updates the logo, page titles, emails and link previews everywhere.">
           <ActionForm action={saveSettings} hidden={{ card: "brand" }}>
-            <Input label="Store name" name="name" defaultValue={s.brand.name} hint="Up to 40 characters. Short names look best." />
+            <Input label="Store name" name="name" defaultValue={s.brand.name} hint="Up to 40 characters. The logo shows it in capitals. Short names look best." />
             <Input label="Tagline" name="tagline" defaultValue={s.brand.tagline} hint="Shown in browser tabs and search results." />
             <Area label="Short description" name="description" rows={2} defaultValue={s.brand.description} hint="Shown when someone shares your link." />
             <Input label="Instagram link" name="instagramUrl" type="url" defaultValue={s.brand.instagramUrl ?? ""} optional hint="https://www.instagram.com/yourname" />

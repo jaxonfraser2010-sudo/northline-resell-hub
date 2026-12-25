@@ -1,6 +1,6 @@
 # Designer resale store
 
-An online store for an independent resale business in New Brunswick, Canada: storefront, cart, Stripe checkout, orders and a private dashboard. "ORME" is a temporary name. Change it in the dashboard under Settings.
+An online store for an independent resale business in New Brunswick, Canada: storefront, cart, Stripe checkout, orders and a private dashboard. The store is called Northline. You can change the name in the dashboard under Settings.
 
 - **Put it online:** [docs/DEPLOY.md](docs/DEPLOY.md)
 - **What to supply before opening:** [docs/LAUNCH-CHECKLIST.md](docs/LAUNCH-CHECKLIST.md)

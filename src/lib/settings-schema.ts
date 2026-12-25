@@ -18,7 +18,7 @@ const block = (title: string, body: string) =>
 export const settingsSchema = z.object({
   brand: z
     .object({
-      name: z.string().trim().min(1).max(40).default("ORME"),
+      name: z.string().trim().min(1).max(40).default("Northline"),
       tagline: z.string().trim().max(120).default("Designer fragrance and accessories, resold independently"),
       description: z
         .string()

@@ -358,7 +358,7 @@ test("the owner rewrites the homepage, a policy and the brand name", async ({ pa
   await save(brand, "Save", "Saved.");
   const html = await (await request.get("/")).text();
   expect(html).toContain('property="og:title" content="NOVELLE"');
-  expect(html).not.toContain("ORME");
+  expect(html).not.toMatch(/northline/i);
 });
 
 test("messages and email lists reach the dashboard", async () => {

@@ -4,7 +4,7 @@ Only you can supply these. The store shows a visible gap wherever something is m
 
 ## Your business
 
-- [ ] **Store name.** ORME is a placeholder. No trademark search has been done. Search the Canadian trademarks database and business registry before you commit to any name.
+- [ ] **Store name.** The store is called Northline. No trademark search has been done, and other businesses may use the name. Search the Canadian trademarks database and business registry before you commit to it.
 - [ ] **Legal name.** Your registered business name, or your own full name if you are a sole proprietor.
 - [ ] **Mailing address, contact email and response time.** The address is public and also goes in marketing emails, so consider a business mailbox.
 - [ ] **Business registration.** Ask Service New Brunswick what applies to you.

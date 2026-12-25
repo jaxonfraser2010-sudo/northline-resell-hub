@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
+import { logoText } from "./names";
 import { readLocalImage } from "./storage";
 
 const WIDTH = 1200;
@@ -48,7 +49,7 @@ export async function siteCard(brand: string, headline: string, heroUrl: string)
         {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
         {src && <img src={src} width={WIDTH} height={HEIGHT} style={{ position: "absolute", inset: 0 }} />}
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "60px 64px", width: 640 }}>
-          <div style={{ fontSize: 46, letterSpacing: 18 }}>{brand}</div>
+          <div style={{ fontSize: 46, letterSpacing: 18 }}>{logoText(brand)}</div>
           <div style={{ fontSize: 58, lineHeight: 1.08 }}>{headline}</div>
         </div>
       </div>,
@@ -67,7 +68,7 @@ export async function productCard(input: { store: string; brand: string; name: s
           {src && <img src={src} width={540} height={HEIGHT} />}
         </div>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "60px 56px", width: 660 }}>
-          <div style={{ fontSize: 34, letterSpacing: 13 }}>{input.store}</div>
+          <div style={{ fontSize: 34, letterSpacing: 13 }}>{logoText(input.store)}</div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 28, color: "#5b5d62" }}>{input.brand}</div>
             <div style={{ fontSize: 52, lineHeight: 1.12, marginTop: 10 }}>{input.name}</div>
