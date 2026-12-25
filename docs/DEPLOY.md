@@ -13,19 +13,21 @@ Netlify's free plan allows business use. It gives 300 credits a month, and there
 
 ## Part 1: Get a public address
 
-1. **GitHub.** Done: this repository holds the project. It contains no passwords or keys, and it must stay that way. Keep it public while you use Netlify's free plan, which can refuse to publish a private repository's changes unless each was made by a member of your Netlify account.
-2. **Netlify.** Go to [app.netlify.com/signup](https://app.netlify.com/signup) and sign up with GitHub.
-3. Choose **Add new project > Import an existing project > GitHub**, and pick this repository. The build settings fill themselves in.
-4. Add one **environment variable** before you deploy:
-   - `ADMIN_SETUP_TOKEN`: at least 24 random characters. A password manager can make one. Do not share it.
-5. Press **Deploy**. Netlify creates the database, adds the starting products and publishes the store. If this first try fails with "Access Denied" while making the database, choose **Trigger deploy** once more.
-6. Open the address Netlify gives you, such as `https://your-store.netlify.app`. Try it in a private window and on your phone's mobile data. You should not be asked to sign in to anything. If you are, make the project public in its visitor access settings.
-7. Go to `/admin/setup` on that address straight away. Enter your setup token and create your owner account. The page then switches itself off.
-8. In the project's build settings, turn **Deploy Previews** off. They are test copies of the site, made when anyone suggests a change to the code, and they come with a copy of your real database. `netlify.toml` already skips them, and this is a second lock.
+**Done.** The store is at [northline-resale.netlify.app](https://northline-resale.netlify.app), in the Netlify project `northline-resale`. The database and starting products are in place, and visitors do not have to sign in. Checkout is closed, and says so.
+
+One step is left, and only the owner can do it: open `/admin/setup` on that address, enter the setup code (the value of `ADMIN_SETUP_TOKEN` in Netlify) and create the owner account. The page then switches itself off.
 
 You can change the first part of the address under the project's name in its settings.
 
-The site is now public. Checkout is closed, and says so.
+Keep the GitHub repository public if you connect it to Netlify on the free plan, which can refuse to publish a private repository's changes unless each was made by a member of your Netlify account. It contains no passwords or keys, and it must stay that way.
+
+### Setting it up again from nothing
+
+1. In Netlify, choose **Add new project > Import an existing project > GitHub**, and pick this repository. The build settings fill themselves in.
+2. Add one **environment variable**: `ADMIN_SETUP_TOKEN`, at least 24 random characters. Do not share it.
+3. Press **Deploy**. Netlify creates the database, adds the starting products and publishes the store.
+4. Make the project public in its visitor access settings, but keep deploy previews private. New projects can start private.
+5. In the build settings, turn **Deploy Previews** off. They come with a copy of your real database. `netlify.toml` already skips them, and this is a second lock.
 
 ## Part 2: Test payments
 
@@ -68,7 +70,7 @@ The site is now public. Checkout is closed, and says so.
 ## Later changes
 
 - Products, prices, pictures, orders, homepage text and policies: use the dashboard. No code is needed.
-- Code changes: push to GitHub, and Netlify publishes them by itself. Group small changes together, because each publish uses credits.
+- Code changes: the first version was sent to Netlify directly, so pushing to GitHub does not publish anything yet. Either ask Claude to publish, or connect the repository under the project's build settings, and then each push publishes by itself. Group small changes together, because each publish uses credits.
 - Changed an environment variable? Redeploy, or it will not take effect.
 
 ## Using Vercel instead
@@ -78,4 +80,4 @@ The store also runs on Vercel, with Supabase for the database and pictures. Verc
 1. Import the repository at [vercel.com/new](https://vercel.com/new) and add `ADMIN_SETUP_TOKEN` and `CRON_SECRET`, each a different long random value.
 2. Press **Deploy**. This first try fails with "No database configured".
 3. Open **Storage**, choose **Supabase**, create a database and connect it for Production. Then redeploy.
-4. In the privacy policy, change "Netlify" to "Vercel" and add Supabase. Then carry on from step 6 above.
+4. In the privacy policy, change "Netlify" to "Vercel" and add Supabase. Then open `/admin/setup` and create the owner account.

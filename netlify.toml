@@ -9,5 +9,10 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Runs the pages, the dashboard and the checkout. Netlify adds this by itself to projects
+# imported from GitHub, but not to ones created by a tool, and without it every page is a 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
 [functions]
   node_bundler = "esbuild"
