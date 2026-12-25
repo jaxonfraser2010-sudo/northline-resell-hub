@@ -2,7 +2,9 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { getStore } from "@netlify/blobs";
 import sharp from "sharp";
+import { host } from "./env";
 
 const BUCKET = "product-images";
 const LOCAL_DIR = path.join(process.cwd(), ".data", "uploads");
@@ -26,8 +28,11 @@ function supabase() {
   return { url, call };
 }
 
-/** Serverless hosts have no lasting disk, so uploads there need Supabase Storage. */
-export const storageReady = () => Boolean(supabase()) || !process.env.VERCEL;
+/** Netlify keeps files for each site. They last across deployments, and need no settings. */
+const netlify = () => (host() === "netlify" ? getStore({ name: BUCKET, consistency: "strong" }) : null);
+
+/** Hosted sites have no lasting disk of their own, so uploads need one of the stores above. */
+export const storageReady = () => Boolean(supabase()) || host() !== "vercel";
 
 let bucketChecked = false;
 
@@ -62,19 +67,32 @@ export async function saveImage(input: Buffer): Promise<{ url: string; key: stri
     return { url: `${remote.url}/storage/v1/object/public/${BUCKET}/${key}`, key, width: info.width, height: info.height };
   }
   if (!storageReady()) throw new Error("Image storage is not configured. Connect Supabase first.");
-  await mkdir(LOCAL_DIR, { recursive: true });
-  await writeFile(path.join(LOCAL_DIR, key), data);
+  const blobs = netlify();
+  if (blobs) {
+    await blobs.set(key, new Blob([new Uint8Array(data)], { type: "image/webp" }));
+  } else {
+    await mkdir(LOCAL_DIR, { recursive: true });
+    await writeFile(path.join(LOCAL_DIR, key), data);
+  }
   return { url: `/uploads/${key}`, key, width: info.width, height: info.height };
 }
 
 export async function deleteImage(key: string): Promise<void> {
   if (!KEY.test(key)) return;
   const remote = supabase();
+  const blobs = netlify();
   if (remote) await remote.call(`object/${BUCKET}/${key}`, { method: "DELETE" });
+  else if (blobs) await blobs.delete(key);
   else await rm(path.join(LOCAL_DIR, key), { force: true });
 }
 
-export async function readLocalImage(key: string): Promise<Buffer | null> {
+/** Reads a picture this site serves itself, from /uploads. */
+export async function readUpload(key: string): Promise<Buffer | null> {
   if (!KEY.test(key)) return null;
+  const blobs = netlify();
+  if (blobs) {
+    const found = await blobs.get(key, { type: "arrayBuffer" });
+    return found && Buffer.from(found);
+  }
   return readFile(path.join(LOCAL_DIR, key)).catch(() => null);
 }

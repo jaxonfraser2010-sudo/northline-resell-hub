@@ -6,7 +6,7 @@ import { resetDatabase } from "../support/database";
 const DB = process.env.TEST_DATABASE_URL ?? "postgres://postgres@localhost:5433/store_test";
 const SECRET = "whsec_test_secret";
 Object.assign(process.env, {
-  DATABASE_URL: DB, POSTGRES_URL: "", POSTGRES_URL_NON_POOLING: "", RESEND_API_KEY: "", EMAIL_FROM: "",
+  DATABASE_URL: DB, POSTGRES_URL: "", POSTGRES_URL_NON_POOLING: "", NETLIFY_DB_URL: "", RESEND_API_KEY: "", EMAIL_FROM: "",
   STRIPE_SECRET_KEY: "sk_test_123", STRIPE_WEBHOOK_SECRET: SECRET, STRIPE_API_BASE: "http://localhost:12120",
   NEXT_PUBLIC_SITE_URL: "http://localhost:3999",
 });

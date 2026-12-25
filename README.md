@@ -7,7 +7,7 @@ An online store for an independent resale business in New Brunswick, Canada: sto
 
 ## Built with
 
-Next.js, React, TypeScript, Tailwind CSS, PostgreSQL (Supabase), Drizzle ORM, Stripe Checkout and Resend. It is set up for Vercel.
+Next.js, React, TypeScript, Tailwind CSS, PostgreSQL, Drizzle ORM, Stripe Checkout and Resend. It is set up for Netlify, and also runs on Vercel with Supabase.
 
 ## Run it on your own computer
 

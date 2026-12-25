@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "vercel-build": "npm run db:migrate && npm run db:seed && next build",
+    "hosted-build": "npm run db:migrate && npm run db:seed && next build",
+    "vercel-build": "npm run hosted-build",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
@@ -20,6 +21,8 @@
     "start": "next start"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "@netlify/database": "^2.0.6",
     "drizzle-orm": "^0.45.4",
     "motion": "^15.0.3",
     "next": "^16.5.3",

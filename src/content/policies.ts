@@ -105,8 +105,7 @@ Card payments are handled by Stripe on Stripe's own payment page. We never see o
 We share only what each service needs to do its work:
 
 - **Stripe** processes payments.
-- **Vercel** hosts this website.
-- **Supabase** hosts our database.
+- **Netlify** hosts this website, its database and its pictures.
 - **Resend** delivers our emails.
 - **The delivery carrier** receives your name, address and, if needed, your phone number.
 

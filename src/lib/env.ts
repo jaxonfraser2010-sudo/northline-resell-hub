@@ -1,11 +1,16 @@
 import "server-only";
 
+/** Which host built this copy of the site. next.config.ts fixes it at build time. */
+export const host = (): "netlify" | "vercel" | null => {
+  const name = process.env.BUILT_ON;
+  return name === "netlify" || name === "vercel" ? name : null;
+};
+
 /** Public address of the site, without a trailing slash. */
 export function siteUrl(): string {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
   const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  const raw = explicit || (vercel ? `https://${vercel}` : "http://localhost:3000");
-  return raw.replace(/\/+$/, "");
+  const hosted = host() === "netlify" ? process.env.URL : vercel ? `https://${vercel}` : null;
+  return (process.env.NEXT_PUBLIC_SITE_URL || hosted || "http://localhost:3000").replace(/\/+$/, "");
 }
 
 export type StripeMode = "live" | "test" | "none";

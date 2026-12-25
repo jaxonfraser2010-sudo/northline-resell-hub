@@ -12,6 +12,7 @@ async function main() {
     DATABASE_URL: E2E.database,
     POSTGRES_URL: "",
     POSTGRES_URL_NON_POOLING: "",
+    NETLIFY_DB_URL: "",
     NEXT_PUBLIC_SITE_URL: E2E.site,
     ADMIN_SETUP_TOKEN: E2E.setupToken,
     CRON_SECRET: E2E.cronSecret,

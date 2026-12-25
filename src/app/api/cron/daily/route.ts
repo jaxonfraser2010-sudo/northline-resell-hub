@@ -2,14 +2,15 @@ import { timingSafeEqual } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { db } from "@/db";
+import { cronSecret } from "@/lib/cron-secret";
 import { json, jsonError } from "@/lib/http";
 import { releaseStaleOrders } from "@/lib/orders";
 
 export const dynamic = "force-dynamic";
 
-/** Runs daily (see vercel.json). Keeps the retention promises made in the privacy policy. */
+/** Runs daily (see netlify/functions/daily.mts and vercel.json). Keeps the retention promises made in the privacy policy. */
 export async function GET(request: Request) {
-  const secret = process.env.CRON_SECRET;
+  const secret = cronSecret();
   if (!secret) return jsonError("Not configured.", 503);
   const given = Buffer.from(request.headers.get("authorization") ?? "");
   const wanted = Buffer.from(`Bearer ${secret}`);

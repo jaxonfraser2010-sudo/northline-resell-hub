@@ -21,6 +21,7 @@ const publicCsp = [
 ].join("; ");
 
 const config: NextConfig = {
+  env: { BUILT_ON: process.env.NETLIFY ? "netlify" : process.env.VERCEL ? "vercel" : "" },
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],

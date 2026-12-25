@@ -4,14 +4,14 @@ import path from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
 import { logoText } from "./names";
-import { readLocalImage } from "./storage";
+import { readUpload } from "./storage";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
 
 async function loadPicture(url: string): Promise<Buffer | null> {
   try {
-    if (url.startsWith("/uploads/")) return await readLocalImage(url.slice("/uploads/".length));
+    if (url.startsWith("/uploads/")) return await readUpload(url.slice("/uploads/".length));
     if (/^\/images\/[\w/-]+\.jpg$/.test(url)) return await readFile(path.join(process.cwd(), "public", url));
     if (url.startsWith("https://")) {
       const res = await fetch(url, { signal: AbortSignal.timeout(8000) });

@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { sql } from "drizzle-orm";
 import { headers } from "next/headers";
 import { db } from "@/db";
+import { host } from "./env";
 
 const LIMITS = {
   login: { max: 8, seconds: 15 * 60 },
@@ -16,8 +17,11 @@ const LIMITS = {
 
 export async function clientAddress(): Promise<string> {
   const h = await headers();
-  // Vercel overwrites these, so a visitor cannot forge them there.
-  return h.get("x-vercel-forwarded-for") || h.get("x-real-ip") || h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  // Each host overwrites its own header, so a visitor cannot forge it there. Any other
+  // host's header is just something a visitor typed, and must not be believed.
+  if (host() === "netlify") return h.get("x-nf-client-connection-ip") || "unknown";
+  if (host() === "vercel") return h.get("x-vercel-forwarded-for") || h.get("x-real-ip") || "unknown";
+  return h.get("x-real-ip") || h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
 }
 
 /** Fixed-window counter in the database, so it holds across serverless instances. */

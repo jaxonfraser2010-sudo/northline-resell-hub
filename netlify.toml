@@ -1,0 +1,13 @@
+# How Netlify builds the store. See docs/DEPLOY.md.
+[build]
+  command = "npm run hosted-build"
+  publish = ".next"
+  # Only the live site is built. Preview builds get a copy of the real database, with
+  # customers' details in it, at an address anyone can open.
+  ignore = "test \"$CONTEXT\" != production"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"

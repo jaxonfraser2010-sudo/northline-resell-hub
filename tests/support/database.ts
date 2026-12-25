@@ -9,6 +9,6 @@ export async function resetDatabase(url: string) {
   await sql`drop schema if exists shop cascade`;
   await sql`drop schema if exists shop_migrations cascade`;
   await sql.end();
-  const env = { ...process.env, DATABASE_URL: url, POSTGRES_URL: "", POSTGRES_URL_NON_POOLING: "" };
+  const env = { ...process.env, DATABASE_URL: url, POSTGRES_URL: "", POSTGRES_URL_NON_POOLING: "", NETLIFY_DB_URL: "" };
   for (const script of ["scripts/migrate.ts", "scripts/seed.ts"]) execFileSync("npx", ["tsx", script], { env, stdio: "pipe" });
 }

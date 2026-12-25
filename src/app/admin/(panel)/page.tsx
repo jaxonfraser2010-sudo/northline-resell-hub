@@ -10,6 +10,7 @@ import { fullName } from "@/lib/names";
 import { missingFacts } from "@/lib/product-rules";
 import { checkoutSteps } from "@/lib/readiness";
 import { getSettings } from "@/lib/settings";
+import { cronSecret } from "@/lib/cron-secret";
 import { storageReady } from "@/lib/storage";
 
 export default async function Overview({ searchParams }: PageProps<"/admin">) {
@@ -131,7 +132,7 @@ export default async function Overview({ searchParams }: PageProps<"/admin">) {
                 ["Payments", mode === "live" ? "Stripe, live" : mode === "test" ? "Stripe, test mode" : "Not connected"],
                 ["Email", emailConfigured() ? "Connected" : "Not connected. Customers still see their order page."],
                 ["Picture uploads", storageReady() ? "Ready" : "Not connected"],
-                ["Daily clean-up", process.env.CRON_SECRET ? "Configured" : "Not configured. Set CRON_SECRET."],
+                ["Daily clean-up", cronSecret() ? "Configured" : "Not configured. Set CRON_SECRET."],
               ].map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[8rem_1fr] gap-3 border-b border-line py-2.5">
                   <dt className="text-graphite">{k}</dt>
